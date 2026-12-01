@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate Atlas</title>
+<script>
+
+window.__ERR=[];addEventListener("error",function(e){__ERR.push(String(e.message||e.type))});
+addEventListener("unhandledrejection",function(e){__ERR.push("unhandled rejection: "+String(e.reason&&e.reason.message||e.reason))});
+(function(){var ce=console.error;console.error=function(){__ERR.push([].map.call(arguments,String).join(" "));return ce.apply(console,arguments)}})();
+</script>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="globe"></canvas>
+<canvas id="globeOverlay" aria-label="Interactive globe: click a country to open its cards"></canvas>
+<header id="brand" data-role="result"><span class="wm">CLIMATE ATLAS</span><span class="tag">orbit</span></header>
+<nav id="questions" data-role="result" aria-label="Questions"></nav>
+<div id="legend" data-role="result"></div>
+<button id="sgOpen" type="button" data-role="meta">Sources &amp; licences</button>
+<button id="attr" type="button" data-role="meta" title="Open sources and licences"></button>
+<a id="explore" href="dossier.html" data-role="result">Explore the atlas<span class="ar" aria-hidden="true">→</span></a>
+<section id="country" hidden>
+  <div id="cHead" data-role="result"></div>
+  <div id="rail" data-role="result"></div>
+</section>
+<div id="hoverChip" data-role="result" hidden></div>
+<div id="sources" hidden>
+  <div class="sg-head" data-role="meta"><h3>Sources &amp; licences</h3><button id="sgClose" type="button" aria-label="Close sources and licences">×</button></div>
+  <div id="sgBody" data-role="meta"></div>
+</div>
+@@PAYLOADS@@
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

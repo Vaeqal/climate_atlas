@@ -1,0 +1,181 @@
+{
+  "families": [
+    {
+      "id": "gcb_fuel",
+      "label": "Fossil CO₂ by fuel (Global Carbon Budget)",
+      "dimension": "Fuel",
+      "match": "^gcb__(cement|coal|flaring|gas|oil|other)_co2$"
+    },
+    {
+      "id": "trace_sector",
+      "label": "Annual emissions by sector (Climate TRACE)",
+      "dimension": "Sector",
+      "match": "^climate_trace__country_annual_(agriculture|buildings|fossil_fuel_operations|manufacturing|mineral_extraction|power|transportation|waste)$"
+    },
+    {
+      "id": "cw_sector",
+      "label": "Greenhouse-gas emissions by sector (Climate Watch)",
+      "dimension": "Sector",
+      "match": "^climate_watch__hist_sector_(agriculture|energy|ippu|waste)$"
+    },
+    {
+      "id": "primap_sector",
+      "label": "Kyoto GHG by sector (PRIMAP-hist)",
+      "dimension": "Sector",
+      "match": "^primap_hist__histcr__(agriculture|energy|ippu|other|waste)_kyoto_ghg$"
+    },
+    {
+      "id": "cw_gas",
+      "label": "Greenhouse-gas emissions by gas (Climate Watch)",
+      "dimension": "Gas",
+      "match": "^climate_watch__hist_(ch4|n2o)$"
+    },
+    {
+      "id": "owid_gas",
+      "label": "Annual emissions including land use, by gas (Our World in Data)",
+      "dimension": "Gas",
+      "match": "^owid__(methane|nitrous_oxide)$"
+    },
+    {
+      "id": "primap_gas",
+      "label": "Emissions by gas, excl. land use (PRIMAP-hist)",
+      "dimension": "Gas",
+      "match": "^primap_hist__histcr__total_(ch4|n2o)$"
+    },
+    {
+      "id": "owid_warming",
+      "label": "Warming caused, by gas (Our World in Data)",
+      "dimension": "Caused by",
+      "match": "^owid__temperature_change_from_(co2|ghg|ch4|n2o)$"
+    },
+    {
+      "id": "ember_gen",
+      "label": "Electricity generated, by fuel (Ember)",
+      "dimension": "Fuel",
+      "match": "^ember__(generation_yearly|gen_(coal|gas|other_fossil|nuclear|hydro|wind|solar|bioenergy|other_renewables))$",
+      "names": {
+        "ember__generation_yearly": "All fuels",
+        "ember__gen_coal": "Coal",
+        "ember__gen_gas": "Gas",
+        "ember__gen_other_fossil": "Other fossil",
+        "ember__gen_nuclear": "Nuclear",
+        "ember__gen_hydro": "Hydro",
+        "ember__gen_wind": "Wind",
+        "ember__gen_solar": "Solar",
+        "ember__gen_bioenergy": "Bioenergy",
+        "ember__gen_other_renewables": "Other renewables"
+      }
+    },
+    {
+      "id": "ember_cap",
+      "label": "Generating capacity, by fuel (Ember)",
+      "dimension": "Fuel",
+      "match": "^ember__(capacity_annual|cap_(coal|gas|other_fossil|nuclear|hydro|wind|solar|bioenergy|other_renewables))$",
+      "names": {
+        "ember__capacity_annual": "All fuels",
+        "ember__cap_coal": "Coal",
+        "ember__cap_gas": "Gas",
+        "ember__cap_other_fossil": "Other fossil",
+        "ember__cap_nuclear": "Nuclear",
+        "ember__cap_hydro": "Hydro",
+        "ember__cap_wind": "Wind",
+        "ember__cap_solar": "Solar",
+        "ember__cap_bioenergy": "Bioenergy",
+        "ember__cap_other_renewables": "Other renewables"
+      }
+    },
+    {
+      "id": "eia_prod",
+      "label": "Fossil fuel production (US EIA)",
+      "dimension": "Fuel",
+      "match": "^eia__prod_(crude_oil|dry_gas|coal)$",
+      "names": {
+        "eia__prod_crude_oil": "Crude oil",
+        "eia__prod_dry_gas": "Natural gas",
+        "eia__prod_coal": "Coal"
+      }
+    },
+    {
+      "id": "wb_access",
+      "label": "Energy access (World Bank)",
+      "dimension": "Access to",
+      "match": "^wdi__access_(electricity|clean_cooking)$",
+      "names": {
+        "wdi__access_electricity": "Electricity",
+        "wdi__access_clean_cooking": "Clean cooking"
+      }
+    },
+    {
+      "id": "fao_food",
+      "label": "Food-system emissions (FAOSTAT)",
+      "dimension": "Stage",
+      "match": "^fao__food_(agrifood|farm_gate|land_use_change|pre_post)$",
+      "names": {
+        "fao__food_agrifood": "All stages",
+        "fao__food_farm_gate": "On the farm",
+        "fao__food_land_use_change": "Land-use change",
+        "fao__food_pre_post": "Before and after the farm"
+      }
+    },
+    {
+      "id": "ceds_air",
+      "label": "Air pollutant emissions (CEDS)",
+      "dimension": "Pollutant",
+      "match": "^ceds__(so2|nox|bc|oc|co|nh3|nmvoc)$",
+      "names": {
+        "ceds__so2": "SO₂",
+        "ceds__nox": "NOₓ",
+        "ceds__bc": "Black carbon",
+        "ceds__oc": "Organic carbon",
+        "ceds__co": "CO",
+        "ceds__nh3": "NH₃",
+        "ceds__nmvoc": "NMVOC"
+      }
+    },
+    {
+      "id": "wb_rents",
+      "label": "Fossil-fuel and resource rents, share of GDP (World Bank)",
+      "dimension": "Resource",
+      "match": "^wdi__rents_(oil|gas|coal|all)$",
+      "names": {
+        "wdi__rents_oil": "Oil",
+        "wdi__rents_gas": "Natural gas",
+        "wdi__rents_coal": "Coal",
+        "wdi__rents_all": "All natural resources"
+      }
+    },
+    {
+      "id": "cw_ndc3",
+      "label": "2035 climate pledge, NDC 3.0 (Climate Watch)",
+      "dimension": "Shows",
+      "match": "^cw__ndc3_(status|2035_target|economy_wide)$",
+      "names": {
+        "cw__ndc3_status": "Submitted",
+        "cw__ndc3_2035_target": "2035 GHG target",
+        "cw__ndc3_economy_wide": "Economy-wide 2035 target"
+      }
+    },
+    {
+      "id": "cw_ndc_type",
+      "label": "Latest climate pledge, NDC (Climate Watch)",
+      "dimension": "Shows",
+      "match": "^cw__ndc_(target_type|contribution_type)$",
+      "names": {
+        "cw__ndc_target_type": "Kind of GHG target",
+        "cw__ndc_contribution_type": "GHG target or not"
+      }
+    },
+    {
+      "id": "waw_waste",
+      "label": "Municipal waste (World Bank What a Waste)",
+      "dimension": "Measure",
+      "match": "^waw__(per_person|recycled|open_dump|uncollected)$",
+      "names": {
+        "waw__per_person": "Per person",
+        "waw__recycled": "Recycled",
+        "waw__open_dump": "Openly dumped",
+        "waw__uncollected": "Not collected"
+      }
+    }
+  ]
+}

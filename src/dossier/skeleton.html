@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate Atlas — Dossier</title>
+<script>
+/* Error ledger, first thing on the page: every uncaught error, rejected promise
+   and console.error lands in window.__ERR so a probe can assert "no console
+   errors" for any state it puts the page in. */
+window.__ERR=[];addEventListener("error",function(e){__ERR.push(String(e.message||e.type))});
+addEventListener("unhandledrejection",function(e){__ERR.push("unhandled rejection: "+String(e.reason&&e.reason.message||e.reason))});
+(function(){var ce=console.error;console.error=function(){__ERR.push([].map.call(arguments,String).join(" "));return ce.apply(console,arguments)}})();
+</script>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="stage" aria-label="Globe">
+    <header id="brand" data-role="result"><span class="wm">Climate Atlas</span><span class="tag">dossier</span></header>
+    <canvas id="globe"></canvas>
+    <canvas id="globeOverlay" aria-label="Interactive globe: click a country to open its profile"></canvas>
+    <div id="hoverChip" data-role="result" hidden></div>
+    <div id="actorKey" data-role="result" aria-label="Mapped projects and initiatives on the map"></div>
+    <button type="button" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel" data-role="result">Settings</button>
+    <div id="settingsPanel" role="dialog" aria-label="Settings" data-role="result" hidden>
+      <div class="st-head"><h3>Settings</h3><button type="button" id="stClose" aria-label="Close settings">×</button></div>
+      <div id="stBody"></div>
+    </div>
+    <div id="zoomCtl" data-role="result"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><span id="zoomVal"></span></div>
+    
+    <div id="stageFoot">
+      <div id="stepName" role="status" aria-live="polite" data-role="result"></div>
+      <div id="legend" data-role="result"></div>
+      <p id="legendNote" data-role="meta" hidden></p>
+      <nav id="metrics" data-role="result" aria-label="What the globe shows"></nav>
+    </div>
+  </section>
+  <aside id="column" aria-live="polite">
+    <div id="colHead" hidden></div>
+    <div id="colMain">
+      <div id="colBody"></div>
+      <div id="colActor" hidden></div>
+    </div>
+    <footer id="colFoot"></footer>
+  </aside>
+  <div id="layersPanel" role="dialog" aria-label="All layers" data-role="result" hidden>
+    <div class="lp-box">
+      <div class="lp-head"><h3>All layers</h3><input id="lpSearch" type="search" placeholder="Search by name, source or unit" aria-label="Search layers" autocomplete="off"><span id="lpCount"></span><button type="button" id="lpClose" aria-label="Close the layer list">×</button></div>
+      <div id="lpFacets"></div>
+      <div id="lpGrid"></div>
+    </div>
+  </div>
+  <div id="sources" hidden>
+    <div class="sg-head" data-role="meta"><h3>Sources &amp; licences</h3><button id="sgClose" type="button" aria-label="Close sources and licences">×</button></div>
+    <div id="sgBody" data-role="meta"></div>
+  </div>
+</main>
+@@PAYLOADS@@
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

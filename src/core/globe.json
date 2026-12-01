@@ -1,0 +1,142 @@
+{
+  "ramps": {
+    "seq": [
+      "#416d97",
+      "#7c9ca6",
+      "#e9c86b",
+      "#fb8f22",
+      "#e4374b",
+      "#a4303f"
+    ],
+    "alt": [
+      "#5a7596",
+      "#3f9a96",
+      "#5fbf7a",
+      "#b3dc6a",
+      "#effca8"
+    ],
+    "year": [
+      "#63c7b2",
+      "#6ea8e0",
+      "#9d8ee6",
+      "#d48bd0"
+    ],
+    "div": {
+      "low": [
+        "#3f8fd6",
+        "#a3cdea"
+      ],
+      "high": [
+        "#f0d58c",
+        "#ff5a4f"
+      ]
+    },
+    "calm": [
+      "#3e5873",
+      "#5a7c9c",
+      "#7ea2c2",
+      "#a8c8e2",
+      "#d4e8f7"
+    ],
+    "mid": {
+      "low": [
+        "#2f8f8a",
+        "#a6d8d2"
+      ],
+      "high": [
+        "#eadbb0",
+        "#c08a3a"
+      ]
+    },
+    "cat": {
+      "1": [
+        "#6fb4ee"
+      ],
+      "2": [
+        "#79e0b0",
+        "#d9bcff"
+      ],
+      "3": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff"
+      ],
+      "4": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879"
+      ],
+      "5": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879",
+        "#f29a9a"
+      ],
+      "6": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879",
+        "#f29a9a",
+        "#b8e07a"
+      ],
+      "7": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879",
+        "#f29a9a",
+        "#b8e07a",
+        "#c8ccd4"
+      ],
+      "8": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879",
+        "#f29a9a",
+        "#b8e07a",
+        "#c8ccd4",
+        "#8fe3ee"
+      ]
+    }
+  },
+  "look": {
+    "oceanA": "#15293d",
+    "oceanB": "#08121d",
+    "hatchA": "#46525e",
+    "hatchB": "#2a333d",
+    "noLayer": "#2a333d",
+    "blank": "#6b747e",
+    "blankAlt": "#a7b0ba",
+    "sheenCol": "#a9d8ff",
+    "sheenPow": 3.2,
+    "sheenGain": 0.42,
+    "haloGain": 0.16,
+    "haloPx": 3,
+    "selCol": "#ffffff",
+    "border": 0.52,
+    "markerShell": "rgba(4,10,18,.75)"
+  },
+  "view": {
+    "lon0": -20,
+    "lat0": 12,
+    "spin": true,
+    "holdOnHover": true,
+    "zoomRate": 0.0022,
+    "zoomToCursor": true,
+    "sheen": true,
+    "dim": 0
+  },
+  "projection": {
+    "flat": false,
+    "center": "greenwich",
+    "southUp": false
+  },
+  "imagery": {
+    "ocean": true,
+    "reveal": false
+  }
+}
