@@ -61,6 +61,8 @@ function cleanConversionNote(conv) {
   if (/tCO2e\s*->\s*MtCO2e/i.test(conv)) return "converted from source tonnes";
   if (/USD nominal\s*->\s*USD billion/i.test(conv)) return "converted from nominal USD";
   if (/kt\s*->\s*Mt/i.test(conv)) return "converted from thousand tonnes";
+  if (/Gg\s*->\s*Mt/i.test(conv)) return "converted from gigagrams (thousand tonnes)";
+  if (/MW\s*->\s*GW/i.test(conv)) return "converted from megawatts";
   return "converted at ingest";
 }
 function metricSourcesHTML(m) {
@@ -90,7 +92,7 @@ function metricSourcesHTML(m) {
   h += allLicencesHTML();
   h += `<section class="sg-sec"><h4>Scales and colours</h4><p>Each colour shows one measure, grouped into bands from the data (or split at a reference value). Ranks such as “6th of 220” order countries with a record from highest to lowest.</p></section>`;
   const sat = satelliteCredit();
-  h += `<section class="sg-sec"><h4>Map and snapshot</h4><p>Boundaries: ${esc(ATL.meta.boundary_source.name)} ${esc(ATL.meta.boundary_source.version)} · ${esc(ATL.meta.boundary_source.license)}.${sat ? " Satellite background: " + esc(sat) + "." : ""} Data snapshot: ${esc(ATL.meta.generated)}.</p><p>Svalbard is drawn inside Norway’s map boundary and takes Norway’s colour on every layer, including EU Effort Sharing layers.</p></section>`;
+  h += `<section class="sg-sec"><h4>Map and snapshot</h4><p>Boundaries: ${esc(ATL.meta.boundary_source.name)} ${esc(ATL.meta.boundary_source.version)} · ${esc(ATL.meta.boundary_source.license)}.${sat ? " Satellite background: " + esc(sat) + "." : ""} Data snapshot: ${esc(SNAPSHOT_LABEL)}.</p><p>Svalbard is drawn inside Norway’s map boundary and takes Norway’s colour on every layer, including EU Effort Sharing layers.</p></section>`;
   h += `<section class="sg-sec"><details class="sg-all"><summary>Not included in this snapshot (${C23.not_shipped.length} source layers)</summary><ul class="sg-ns">`;
   for (const x of C23.not_shipped) h += `<li><b>${esc(x.producer)}</b> · ${esc(cleanNotShippedName(x.layer_id))} — ${esc(cleanNotShippedReason(x.reason))}</li>`;
   h += `</ul></details></section>`;
@@ -117,4 +119,4 @@ const PROFILE_SRCS = [
   ...SECTORS.map(s => ({ src: s.src, label: "Sector: " + s.label })),
   ...FUELS.map(f => ({ src: f.src, label: "Fuel: " + f.label })),
 ];
-function gapCount(iso) { return PROFILE_SRCS.filter(s => !hasSrc(s.src, iso)).length; }
+function gapCount(iso) { return PROFILE_SRCS.filter(s => s.src === MET.subsidy.src ? !subsidyFor(iso) : !hasSrc(s.src, iso)).length; }

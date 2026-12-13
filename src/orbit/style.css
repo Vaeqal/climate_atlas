@@ -23,18 +23,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #questions .ans .big{font:600 44px/1 var(--num);letter-spacing:-.01em;display:block}
 #questions .ans .big small{font-size:18px;color:var(--ink2);font-weight:400;margin-left:6px;letter-spacing:0}
 #questions .ans .cap{color:var(--ink2);font-size:13px;margin-top:6px}
+#questions .ans .cap a.ql{color:#9fc8ff;text-decoration:none}
+#questions .ans .cap a.ql:hover,#questions .ans .cap a.ql:focus-visible{text-decoration:underline}
 #questions .ans ol{list-style:none;margin:10px 0 0;padding:0;font-size:13px}
 #questions .ans li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;color:var(--ink2);cursor:pointer}
 #questions .ans li:hover{color:var(--ink)}
 #questions .ans li b{color:var(--ink);font:600 14px var(--num)}
 #questions .dirU{color:var(--up)}#questions .dirD{color:var(--down)}
 /* legend (right edge) */
-#legend{position:fixed;right:32px;top:72px;z-index:4;width:150px;font-size:12px}
+#legend{position:fixed;right:32px;top:72px;z-index:4;width:190px;font-size:12px}
 #legend .t{color:var(--ink2);margin-bottom:8px;font-size:12px;line-height:1.3}
 #legend .row{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;padding:2px 0;color:var(--ink2)}
 #legend .sw{width:14px;height:10px;border-radius:2px}
 #legend .ct{color:var(--ink3);font:12px var(--num)}
 #legend .na .sw{background:repeating-linear-gradient(45deg,#4a4f66 0 2px,#2a2e40 2px 4px)}
+#legend .lnote{margin-top:8px;padding-top:6px;border-top:1px solid var(--rule);font-size:11px;line-height:1.35;color:var(--ink3)}
 #sgOpen{position:fixed;right:32px;top:22px;z-index:5;font-size:12px;color:var(--ink3);border:1px solid var(--rule);border-radius:999px;padding:4px 12px;background:#070a14}
 #sgOpen:hover{color:var(--ink);border-color:#3a4263}
 #attr{position:fixed;right:32px;bottom:18px;z-index:4;font-size:11px;color:var(--quiet);text-align:right}

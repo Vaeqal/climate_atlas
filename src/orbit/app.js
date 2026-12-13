@@ -80,7 +80,16 @@ function answerHTML(m) {
   const li = rows => `<ol>` + rows.map(r => `<li data-pick="${r.iso}"><span>${esc(NAMES[r.iso])}</span><b>${V(m.src, r.iso, fmt(r.v, m))}</b></li>`).join("") + `</ol>`;
   if (m.id === "co2_growth") {
     const up = vals.filter(v => v.v > 0), dn = vals.filter(v => v.v < 0);
-    return `<span class="big"><span class="dirU">${up.length}</span><small>rose</small> <span class="dirD">${dn.length}</span><small>fell</small></span><div class="cap">of ${vals.length} countries: CO₂ (excluding land use) in ${yr} against the year before. Largest falls:</div>` + li(dn.sort((a, b) => a.v - b.v).slice(0, 4));
+    const absVals = valuesOf("c23:owid__co2_growth_abs"), totVals = valuesOf("c23:gcb__fossil_co2_total");
+    let glob = "";
+    if (absVals.length) {
+      const dMt = absVals.reduce((a, x) => a + x.v, 0);
+      const curMt = totVals.reduce((a, x) => a + x.v, 0);
+      const pct = curMt > Math.abs(dMt) ? (100 * dMt / (curMt - dMt)) : null;
+      const dir = dMt > 0 ? "rose" : dMt < 0 ? "fell" : "was flat";
+      glob = ` Global total CO₂ ${dir} by ${fmt(Math.abs(dMt), { tiny: 0 })} Mt${pct !== null ? ` (${fmt(pct, { signed: true })}%)` : ""}.`;
+    }
+    return `<span class="big"><span class="dirU">${up.length}</span><small>rose</small> <span class="dirD">${dn.length}</span><small>fell</small></span><div class="cap">of ${vals.length} countries (unweighted): CO₂ excl. land use in ${yr} against the year before.${glob} Largest falls:</div>` + li(dn.sort((a, b) => a.v - b.v).slice(0, 4));
   }
   if (m.id === "clean") {
     const top = p.counts[p.counts.length - 1];
@@ -91,7 +100,10 @@ function answerHTML(m) {
     const labels = binLabels(p.scale);
     return `<span class="big">${p.counts[0]}<small>${esc(labels[0].toLowerCase())}</small></span><div class="cap">${labels.slice(1).map((l, i) => `${p.counts[i + 1]} ${esc(l.toLowerCase())}`).join(" · ")} · ${p.absent} with no record</div>`;
   }
-  if (m.id === "subsidy") return `<span class="big">${vals.length}<small>countries</small></span><div class="cap">with explicit fossil-fuel subsidies recorded by the IMF (bn USD). Largest:</div>` + li(vals.sort((a, b) => b.v - a.v).slice(0, 4));
+  if (m.id === "subsidy") {
+    const pos = vals.filter(v => v.v > 0);
+    return `<span class="big">${pos.length}<small>countries</small></span><div class="cap">with non-zero explicit fossil-fuel subsidies in the IMF series (bn USD), plus ${vals.length - pos.length} recorded as zero. <a class="ql" href="dossier.html?layer=subsidy">All 4 sources in Dossier →</a> Largest in IMF:</div>` + li(pos.sort((a, b) => b.v - a.v).slice(0, 4));
+  }
   const s = vals.sort((a, b) => b.v - a.v), t = s[0];
   return `<span class="big">${V(m.src, t.iso, fmt(t.v, m))}<small>${esc(m.unit)}</small></span><div class="cap">${esc(NAMES[t.iso])} — the largest of ${vals.length} countries with a record. Next:</div>` + li(s.slice(1, 5));
 }
@@ -110,6 +122,8 @@ function renderLegend() {
   const order = p.swatches.map((c, i) => i).reverse();
   h += order.map(i => `<div class="row"><span class="sw" style="background:rgb(${p.swatches[i]})"></span><span>${esc(labels[i])}</span><span class="ct">${p.counts[i]}</span></div>`).join("");
   h += `<div class="row na"><span class="sw"></span><span>no record</span><span class="ct">${p.absent}</span></div>`;
+  const note = legendNote(m, p.scale);
+  if (note.length) h += `<div class="lnote" id="legendNote">${note.map(esc).join(" ")}</div>`;
   $("#legend").innerHTML = h;
   $("#attr").textContent = "Globe: " + attribution(m);
 }
@@ -128,7 +142,15 @@ function miniHist(id, iso) {
     `<span class="na${b < 0 ? " me" : ""}" style="height:${Math.max(6, p.absent / max * 100)}%"></span></div>`;
 }
 function card(id, iso) {
-  const m = MET[id], g = getSrc(m.src, iso), on = APP.metric.id === id ? " on" : "";
+  const m = MET[id], on = APP.metric.id === id ? " on" : "";
+  if (id === "subsidy") {
+    const sb = subsidyFor(iso);
+    if (!sb) return `<div class="card${on}" data-m="${id}"><div class="k">${esc(m.label)}</div><div class="nr" data-role="meta">no record</div>${miniHist(id, iso)}</div>`;
+    const r = rankOf(sb.src, iso);
+    const k = `Explicit fossil-fuel subsidies (${sb.arm})`;
+    return `<div class="card${on}" data-m="${id}"><div class="k">${esc(k)}</div><div class="big">${V(sb.src, iso, fmt(sb.v, m))}<small>${esc(m.unit)}</small></div>${r ? `<div class="rk">${R(sb.src, iso, r, null, sb.arm)}</div>` : ""}${miniHist(id, iso)}</div>`;
+  }
+  const g = getSrc(m.src, iso);
   if (!g) return `<div class="card${on}" data-m="${id}"><div class="k">${esc(m.label)}</div><div class="nr" data-role="meta">no record</div>${miniHist(id, iso)}</div>`;
   const dir = m.signed ? (g.v > 0 ? "dirU" : g.v < 0 ? "dirD" : "") : "", arrow = m.signed ? (g.v > 0 ? "▲" : g.v < 0 ? "▼" : "") : "";
   const r = m.signed ? null : rankOf(m.src, iso);
@@ -138,7 +160,14 @@ function card(id, iso) {
 function renderCards(iso) {
   const nm = NAMES[iso] || iso, t = targetInfo(iso), st = getSrc(MET.nz_status.src, iso);
   let h = `<span class="iso">${iso}</span><h1${nm.length > 16 ? ' class="long"' : ""}>${esc(nm)}</h1>`;
-  h += t.present && t.year ? `<span class="nz">Net zero <b>${V(MET.nz_year.src, iso, String(t.year))}</b> · ${st ? V(MET.nz_status.src, iso, st.v) : esc(t.status)}</span>` : `<span class="nz">No net-zero target recorded</span>`;
+  if (t.present && t.year) {
+    h += `<span class="nz">Net zero <b>${V(MET.nz_year.src, iso, String(t.year))}</b> · ${st ? V(MET.nz_status.src, iso, st.v) : esc(t.status)}</span>`;
+  } else if (t.present) {
+    const c8 = (C08.countries && C08.countries[iso]) || {}, ach = !!c8.ach || /achiev/i.test(c8.yraw || "");
+    h += `<span class="nz" data-nz="noyear">${ach ? "Net zero <b>already achieved</b> (no target year)" : "Net-zero target recorded (no target year)"} · ${st ? V(MET.nz_status.src, iso, st.v) : esc(t.status)}</span>`;
+  } else {
+    h += `<span class="nz">No net-zero target recorded</span>`;
+  }
   h += `<button class="src" id="sgCountry" type="button" data-role="meta">Sources &amp; licences · ${gapCount(iso)}</button><button class="x" id="closeC" type="button" aria-label="Close the country">×</button>`;
   $("#cHead").innerHTML = h;
   let r = CARDS.map(id => card(id, iso)).join("");

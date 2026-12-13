@@ -39,6 +39,8 @@ function countryActorsHTML(iso) {
   let h = `<h2 id="secActors">Mapped projects &amp; initiatives<small>${ids.length} on the map</small></h2><div class="acount">`;
   for (const k of ["registry_project", "headline_initiative"]) if (c[k]) h += `<div><span class="big">${c[k]}</span><span class="u"><span class="ag ${AKIND[k].glyph}"></span>${plural(c[k], k)}</span></div>`;
   h += `</div>`;
+  const allC = kindCounts(AREC.map((_, i) => i));
+  h += `<p class="sub" data-role="meta" style="margin:2px 0 8px">Globally, ${allC.registry_project} of ${AREC.length} mapped points come from voluntary carbon-offset registries and ${allC.headline_initiative} are hand-curated initiatives.</p>`;
   const tl = Object.entries(types).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   if (tl.length) h += `<p class="atypes">${tl.map(([t, n]) => `<b>${n}</b> ${esc(t)}`).join(" · ")}</p>`;
   h += `<ul class="alist" id="alist">${shown.map(i => actorRow(i)).join("")}</ul>`;
@@ -50,7 +52,7 @@ function worldActorsHTML() {
   const c = kindCounts(AREC.map((_, i) => i)), top = Object.entries(ABY).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 6);
   let h = `<h2>Mapped projects &amp; initiatives<small>${AREC.length} on the map</small></h2><div class="acount">`;
   for (const k of ["registry_project", "headline_initiative"]) h += `<div><span class="big">${c[k]}</span><span class="u"><span class="ag ${AKIND[k].glyph}"></span>${plural(c[k], k)}</span></div>`;
-  h += `</div><p class="atypes">${top.map(([iso, l]) => `<span data-pick="${iso}" style="cursor:pointer"><b>${l.length}</b> ${esc(NAMES[iso])}</span>`).join(" · ")}</p>`;
+  h += `</div><p class="sub" data-role="meta" style="margin:2px 0 8px">${c.registry_project} of ${AREC.length} mapped points come from voluntary carbon-offset registries; ${c.headline_initiative} are hand-curated initiatives.</p><p class="atypes">${top.map(([iso, l]) => `<span data-pick="${iso}" style="cursor:pointer"><b>${l.length}</b> ${esc(NAMES[iso])}</span>`).join(" · ")}</p>`;
   return h;
 }
 

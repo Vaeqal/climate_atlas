@@ -295,14 +295,17 @@ function renderDossier(iso) {
     const lo = Math.min(...pr.map(p => p.v)), hi = Math.max(...pr.map(p => p.v)), span = hi - lo || 1, pad = span * .08;
     const X = v => 6 + (v - lo + pad) / (span + 2 * pad) * 88;
     h += `<h2>National total across five sources<small>GHG excl. land use, Mt CO₂e</small></h2><div class="prod"><div class="ax"></div>`;
-    pr.slice().sort((a, b) => a.v - b.v).forEach((p, i) => { h += `<span class="d" style="left:${X(p.v)}%"></span><span class="pl ${i % 2 ? "dn" : "up"}" style="left:${X(p.v)}%">${esc(p.label)} <b>${V(p.src, iso, fmt(p.v))}</b></span>`; });
-    h += `</div>`;
+    pr.slice().sort((a, b) => a.v - b.v).forEach((p, i) => { h += `<span class="d" style="left:${X(p.v)}%"></span><span class="pl ${i % 2 ? "dn" : "up"}" style="left:${X(p.v)}%">${esc(p.label)} <b>${V(p.src, iso, fmt(p.v))}</b>${p.y ? ` (${esc(p.y)})` : ""}</span>`; });
+    h += `</div><p class="sub" data-role="meta" style="margin-top:6px">Data year shown per source. Our World in Data excludes F-gases; PRIMAP-hist CR and TP are two priority variants of one series.</p>`;
   }
 
   if (typeof cctHTML === "function") h += cctHTML(iso);
   // money
-  const sb = getSrc(MET.subsidy.src, iso);
-  if (sb) h += `<h2>Explicit fossil-fuel subsidies<small data-role="meta">IMF via FFST · ${esc(sb.y)}</small></h2><div class="headline" style="margin-top:0"><span class="big" style="font-size:28px">${V(MET.subsidy.src, iso, fmt(sb.v, MET.subsidy))}<span class="u"> bn USD</span></span>${R(MET.subsidy.src, iso, rankOf(MET.subsidy.src, iso))}</div>`;
+  const sb = subsidyFor(iso);
+  if (sb) {
+    const sr = rankOf(sb.src, iso);
+    h += `<h2>Explicit fossil-fuel subsidies<small data-role="meta">${esc(sb.label)} · ${esc(sb.y)}</small></h2><div class="headline" style="margin-top:0"><span class="big" style="font-size:28px">${V(sb.src, iso, fmt(sb.v, MET.subsidy))}<span class="u"> bn USD</span></span>${sr ? R(sb.src, iso, sr, null, sb.arm) : ""}</div>`;
+  }
   h += recentYearsHTML(iso);
   h += newerMeasuresHTML(iso);
   h += countryActorsHTML(iso);

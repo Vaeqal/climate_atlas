@@ -42,6 +42,13 @@ function getSrc(src, iso) {
     if (key === "population") { const r = ATL.per_capita[iso]; return r ? { v: Number(r.population), y: r.population_as_of } : null; }
     if (key === "emissions") { const r = ATL.layers.emissions[iso]; const v = r && num(r.emissions_mtco2e); return v === null || v === undefined ? null : { v, y: r.emissions_as_of }; }
     if (key.endsWith("_share")) {
+      const c51s = C23.series["ember__" + key];
+      if (c51s) {
+        const i = IDX[iso];
+        if (i !== undefined && c51s.values[i] !== null && c51s.values[i] !== undefined) {
+          return { v: c51s.values[i], y: c51s.years ? c51s.years[i] : null };
+        }
+      }
       const r = ATL.layers.electricity[iso]; if (!r) return null;
       const v = num(r[key + "_pct"]); return v === null ? null : { v, y: r.electricity_as_of };
     }
@@ -180,6 +187,21 @@ const METRICS = [
 ];
 const MET = {}; METRICS.forEach(m => MET[m.id] = m);
 
+/* All four FFST subsidy arms (mutually exclusive across countries; 193 countries total). */
+const SUBSIDY_ARMS = [
+  { arm: "IMF", src: "c23:ffst__country_subsidy_total::IMF", label: "IMF via FFST" },
+  { arm: "IEA", src: "c23:ffst__country_subsidy_total::IEA", label: "IEA via FFST" },
+  { arm: "OECD", src: "c23:ffst__country_subsidy_total::OECD", label: "OECD via FFST" },
+  { arm: "NRP Estimate", src: "c23:ffst__country_subsidy_total::NRP Estimate", label: "NRP Estimate via FFST" },
+];
+function subsidyFor(iso) {
+  for (const a of SUBSIDY_ARMS) {
+    const g = getSrc(a.src, iso);
+    if (g) return Object.assign({ v: g.v, y: g.y }, a);
+  }
+  return null;
+}
+
 /* Sector and fuel breakdowns (the profile's "where it comes from"). */
 const SECTORS = [
   ["power", "Power"], ["transportation", "Transport"], ["manufacturing", "Manufacturing"],
@@ -227,10 +249,11 @@ function ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 /* A value element the verifier can recompute. */
 function V(src, iso, text, cls) { return `<b class="${cls || "v"}" data-src="${esc(src)}" data-iso="${iso}">${esc(text)}</b>`; }
-function R(src, iso, r, style) {
+function R(src, iso, r, style, arm) {
   if (!r) return "";
   const t = style === "hash" ? `#${r.pos}` : ordinal(r.pos);
-  return `<span class="rk" title="Position among the ${r.n} countries with a record, highest first" data-src="rank:${esc(src)}" data-iso="${iso}">${t} <i>of ${r.n}</i></span>`;
+  const suf = arm ? ` (${esc(arm)})` : "";
+  return `<span class="rk" title="Position among the ${r.n} countries with a record${arm ? " in " + esc(arm) : ""}, highest first" data-src="rank:${esc(src)}" data-iso="${iso}">${t} <i>of ${r.n}${suf}</i></span>`;
 }
 
 function fmtOpts(m) {
@@ -306,15 +329,24 @@ function licenceOf(src) {
   if (src.startsWith("c23:")) { const c = CELL[src.slice(4)]; return c ? (C23.licences[c.licence_key] || "") : ""; }
   const sm = ATL.meta.source_manifest.sources;
   if (src.startsWith("atlas:target")) return sm.climate_watch_net_zero.rights_note;
-  if (src.endsWith("_share")) return "Ember · " + sm.ember_generation.rights_note;
+  if (src.endsWith("_share")) {
+    if (C23.licences && C23.licences.c51_ember_2026_11) return C23.licences.c51_ember_2026_11;
+    return "Ember · " + sm.ember_generation.rights_note;
+  }
   return "EDGAR · " + sm.edgar_2025_ghg.rights_note;
 }
+const SNAPSHOT_LABEL = "Nov 2026 (Ember 17 Nov 2026, IEA CCUS Nov 2026, GEM/EEA Oct 2026, EDGAR/OWID/GCB/Climate Watch/PRIMAP/FFST 2024–2025; core baseline Jul 2026)";
 function sourcesAndGaps(iso, srcs) {
   const used = {}, gaps = [], old = [];
   for (const s of srcs) {
-    const g = getSrc(s.src, iso), p = producerOf(s.src);
+    let effSrc = s.src, g = getSrc(s.src, iso);
+    if (!g && s.src === MET.subsidy.src) {
+      const sb = subsidyFor(iso);
+      if (sb) { effSrc = sb.src; g = sb; }
+    }
+    const p = producerOf(effSrc);
     if (!g) { gaps.push(s.label); continue; }
-    (used[p] = used[p] || { producer: p, licence: licenceOf(s.src), items: [] }).items.push(s.label);
+    (used[p] = used[p] || { producer: p, licence: licenceOf(effSrc), items: [] }).items.push(s.label);
     if (g.y && Number(g.y) < 2024 && !s.year) old.push(`${s.label}: ${g.y}`);
   }
   const c8 = C08.countries[iso] || null;
@@ -323,7 +355,7 @@ function sourcesAndGaps(iso, srcs) {
     target: c8 && c8.src_link ? { title: c8.src_link.title, url: c8.src_link.url, legal: c8.legal, stat: (c8.stat || "").replace(/<br>/g, "; ") } : null,
     notShipped: C23.not_shipped, interim: C08.interim_reason, disagreement: C08.disagreement_reason,
     boundaries: ATL.meta.boundary_source.name + " " + ATL.meta.boundary_source.version + " · " + ATL.meta.boundary_source.license,
-    snapshot: ATL.meta.generated,
+    snapshot: SNAPSHOT_LABEL,
   };
 }
 function sourcesHTML(iso, srcs, opts) {

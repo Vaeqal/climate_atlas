@@ -1,4 +1,4 @@
-# Climate Atlas (v1.0)
+# Climate Atlas (v1.0.1)
 
 A self-contained interactive global climate atlas: public country-level climate data (emissions, energy mix, net-zero targets, warming attribution, subsidies, impacts, and mapped projects & initiatives) drawn on one globe with recorded provenance and licences.
 
